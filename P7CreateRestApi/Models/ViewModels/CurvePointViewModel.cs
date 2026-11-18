@@ -1,4 +1,4 @@
-﻿namespace Dot.Net.WebApi.Models.NewFolder
+﻿namespace Dot.Net.WebApi.Models.ViewModels
 {
     public class CurvePointViewModel
     {

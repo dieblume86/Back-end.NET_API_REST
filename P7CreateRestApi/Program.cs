@@ -1,4 +1,5 @@
 using Dot.Net.WebApi.Data;
+using Dot.Net.WebApi.Models.Profiles;
 using Dot.Net.WebApi.Models.Services;
 using Dot.Net.WebApi.Models.Services.Interfaces;
 using Dot.Net.WebApi.Repositories;
@@ -20,6 +21,11 @@ builder.Services.AddDbContext<LocalDbContext>(options =>
 
 builder.Services.AddTransient<ICurvePointRepository, CurvePointRepository>();
 builder.Services.AddTransient<ICurvePointService, CurvePointService>();
+
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddProfile<CurvePointProfile>();
+});
 
 var app = builder.Build();
 
