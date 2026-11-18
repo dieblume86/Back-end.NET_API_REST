@@ -1,8 +1,9 @@
-﻿using Dot.Net.WebApi.Domain;
+﻿using Dot.Net.WebApi.Models.Entities;
+using Dot.Net.WebApi.Models.NewFolder;
 
 namespace Dot.Net.WebApi.Models.Services.Interfaces
 {
-    public interface ICurvePointService : IGenericService<CurvePoint>
+    public interface ICurvePointService : IGenericService<CurvePoint, CurvePointViewModel>
     {
     }
 }

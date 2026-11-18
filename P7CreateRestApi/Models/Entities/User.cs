@@ -1,4 +1,4 @@
-namespace Dot.Net.WebApi.Domain
+namespace Dot.Net.WebApi.Models.Entities
 {
     public class User
     {

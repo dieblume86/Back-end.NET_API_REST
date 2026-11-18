@@ -4,31 +4,87 @@ using Dot.Net.WebApi.Repositories.Interfaces;
 
 namespace Dot.Net.WebApi.Models.Services
 {
-    public class GenericService<Entity> : IGenericService<Entity>
+    public class GenericService<Entity, ViewModel> : IGenericService<Entity, ViewModel>
         where Entity : class
+        where ViewModel : class, new()
     {
         protected readonly IGenericRepository<Entity> _repository;
+        protected readonly IMapper _mapper;
 
-        public GenericService(IGenericRepository<Entity> repository)
+        public GenericService(IGenericRepository<Entity> repository, IMapper mapper)
         {
             _repository = repository;
+            _mapper = mapper;
         }
 
-        public int Add(Entity entity)
+        public virtual int Add(Entity entity)
         {
             return _repository.Add(entity);
         }
-        public Entity Get(int id)
+        public virtual int Add(ViewModel viewModel)
         {
-            return _repository.Get(id);
+            return _repository.Add(AutoMapToEntity(viewModel));
         }
-        public void Update(Entity entity)
+        public virtual Entity Get(int id)
+        {
+          return _repository.Get(id);
+        }
+        public virtual List<Entity> GetAll()
+        {
+            return _repository.GetAll().ToList();
+        }
+        public virtual void Update(Entity entity)
         {
             _repository.Update(entity);
         }
-        public void Delete(int id)
+        public virtual void Update(ViewModel viewModel)
         {
-            _repository.Delete(id);
+            // Try to retrieve an Id from the ViewModel (convention "Id")
+            var idProp = viewModel?.GetType().GetProperty("Id");
+            if (idProp == null)
+            {
+                // No Id on the ViewModel: legacy behavior (map to a new entity)
+                _repository.Update(AutoMapToEntity(viewModel));
+                return;
+            }
+
+            var idObj = idProp.GetValue(viewModel);
+            int id = Convert.ToInt32(idObj ?? 0);
+
+            if (id == 0)
+            {
+                // Id not provided: fallback to Add to avoid incorrect insertion
+                _repository.Add(AutoMapToEntity(viewModel));
+                return;
+            }
+
+            // Retrieve the existing entity and map the VM values onto it
+            var existing = _repository.Get(id);
+            if (existing == null)
+            {
+                // If not found, create anyway (or throw an exception according to policy)
+                _repository.Add(AutoMapToEntity(viewModel));
+                return;
+            }
+
+            // Map the properties from the ViewModel onto the existing entity — preserve the Id
+            _mapper.Map(viewModel, existing);
+
+            _repository.Update(existing);
+        }
+        public virtual void Delete(int id)
+        {
+         _repository.Delete(id);
+        }
+
+
+        private Entity AutoMapToEntity(ViewModel viewModel)
+        {
+            return _mapper.Map<Entity>(viewModel);
+        }
+        private ViewModel AutoMapToViewModel(Entity entity)
+        {
+            return _mapper.Map<ViewModel>(entity);
         }
     }
 }

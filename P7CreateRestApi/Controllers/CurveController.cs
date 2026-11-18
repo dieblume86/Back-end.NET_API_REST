@@ -1,4 +1,4 @@
-using Dot.Net.WebApi.Domain;
+using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,16 +24,16 @@ namespace Dot.Net.WebApi.Controllers
 
         [HttpGet]
         [Route("add")]
-        public IActionResult AddCurvePoint([FromBody]CurvePoint curvePoint)
+        public IActionResult AddCurvePoint([FromBody] CurvePoint curvePoint)
         {
             return Ok();
         }
 
         [HttpGet]
         [Route("validate")]
-        public IActionResult Validate([FromBody]CurvePoint curvePoint)
+        public IActionResult Validate([FromBody] CurvePoint curvePoint)
         {
-            // TODO: check data valid and save to db, after saving return bid list
+            // TODO: check data valid and save to db, after saving return curvePoint list
 
             if (!ModelState.IsValid)
             {
@@ -42,23 +42,36 @@ namespace Dot.Net.WebApi.Controllers
 
             var id = _curvePointService.Add(curvePoint);
 
-            return Ok(_curvePointService.Get(id));
+            return Ok(_curvePointService.GetAll());
         }
 
         [HttpGet]
-        [Route("update/{id}")]
+        [Route("{id}")]
         public IActionResult ShowUpdateForm(int id)
         {
             // TODO: get CurvePoint by Id and to model then show to the form
-            return Ok();
+
+            var entity = _curvePointService.Get(id);
+
+            if (entity == null)
+                return NotFound();
+
+            return Ok(entity);
         }
 
         [HttpPost]
-        [Route("update/{id}")]
+        [Route("{id}")]
         public IActionResult UpdateCurvePoint(int id, [FromBody] CurvePoint curvePoint)
         {
             // TODO: check required fields, if valid call service to update Curve and return Curve list
-            return Ok();
+            if (!ModelState.IsValid)
+            {
+                return ValidationProblem(ModelState);
+            }
+
+            _curvePointService.Update(curvePoint);
+
+            return Ok(_curvePointService.GetAll());
         }
 
         [HttpDelete]
@@ -66,7 +79,9 @@ namespace Dot.Net.WebApi.Controllers
         public IActionResult DeleteBid(int id)
         {
             // TODO: Find Curve by Id and delete the Curve, return to Curve list
-            return Ok();
+            _curvePointService.Delete(id);
+
+            return Ok(_curvePointService.GetAll());
         }
     }
 }

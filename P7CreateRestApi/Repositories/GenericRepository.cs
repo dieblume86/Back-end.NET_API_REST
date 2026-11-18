@@ -38,6 +38,10 @@ namespace Dot.Net.WebApi.Repositories
             }
             return entity;
         }
+        public virtual IEnumerable<T> GetAll()
+        {
+            return _context.Set<T>().ToList();
+        }
         public virtual void Update(T entity)
         {
             _context.Set<T>().Update(entity);

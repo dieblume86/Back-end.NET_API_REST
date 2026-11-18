@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Dot.Net.WebApi.Models.Entities;
 
 namespace Dot.Net.WebApi.Controllers
 {
