@@ -1,4 +1,5 @@
 using Dot.Net.WebApi.Domain;
+using Dot.Net.WebApi.Models.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
@@ -7,7 +8,12 @@ namespace Dot.Net.WebApi.Controllers
     [Route("[controller]")]
     public class CurveController : ControllerBase
     {
-        // TODO: Inject Curve Point service
+        private readonly CurvePointService _curvePointService;
+
+        public CurveController(CurvePointService curvePointService)
+        {
+            _curvePointService = curvePointService;
+        }
 
         [HttpGet]
         [Route("list")]
@@ -28,7 +34,15 @@ namespace Dot.Net.WebApi.Controllers
         public IActionResult Validate([FromBody]CurvePoint curvePoint)
         {
             // TODO: check data valid and save to db, after saving return bid list
-            return Ok();
+
+            if (!ModelState.IsValid)
+            {
+                return ValidationProblem(ModelState);
+            }
+
+            var id = _curvePointService.Add(curvePoint);
+
+            return Ok(_curvePointService.Get(id));
         }
 
         [HttpGet]
