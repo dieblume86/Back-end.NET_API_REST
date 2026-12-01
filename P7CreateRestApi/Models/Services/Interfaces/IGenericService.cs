@@ -6,8 +6,13 @@
     {
         int Add(Entity entity);
         int Add(ViewModel viewModel);
-        Entity Get(int id);
-        List<Entity> GetAll();
+
+        Entity GetEntity(int id);
+        ViewModel GetViewModel(int id);
+
+        List<Entity> GetAllEntities();
+        List<ViewModel> GetAllViewModels();
+
         void Update(Entity entity);
         void Update(ViewModel viewModel);
 

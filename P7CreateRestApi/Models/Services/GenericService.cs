@@ -25,14 +25,32 @@ namespace Dot.Net.WebApi.Models.Services
         {
             return _repository.Add(AutoMapToEntity(viewModel));
         }
-        public virtual Entity Get(int id)
+
+        public virtual Entity GetEntity(int id)
         {
-          return _repository.Get(id);
+            return _repository.Get(id);
         }
-        public virtual List<Entity> GetAll()
+        public virtual ViewModel GetViewModel(int id)
+        {
+            return AutoMapToViewModel(_repository.Get(id));
+        }
+        public virtual List<Entity> GetAllEntities()
         {
             return _repository.GetAll().ToList();
         }
+
+        public virtual List<ViewModel> GetAllViewModels()
+        {
+            List<ViewModel> viewModels = new();
+
+            GetAllEntities().ForEach(entity =>
+            {
+                viewModels.Add(AutoMapToViewModel(entity));
+            });
+
+            return viewModels;
+        }
+
         public virtual void Update(Entity entity)
         {
             _repository.Update(entity);
@@ -72,9 +90,10 @@ namespace Dot.Net.WebApi.Models.Services
 
             _repository.Update(existing);
         }
+
         public virtual void Delete(int id)
         {
-         _repository.Delete(id);
+            _repository.Delete(id);
         }
 
 

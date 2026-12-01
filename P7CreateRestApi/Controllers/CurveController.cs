@@ -42,25 +42,23 @@ namespace Dot.Net.WebApi.Controllers
 
             var id = _curvePointService.Add(curvePoint);
 
-            return Ok(_curvePointService.GetAll());
+            return Ok(_curvePointService.GetAllViewModels());
         }
 
         [HttpGet]
-        [Route("{id}")]
         public IActionResult ShowUpdateForm(int id)
         {
             // TODO: get CurvePoint by Id and to model then show to the form
 
-            var entity = _curvePointService.Get(id);
+            var vm = _curvePointService.GetViewModel(id);
 
-            if (entity == null)
+            if (vm == null)
                 return NotFound();
 
-            return Ok(entity);
+            return Ok(vm);
         }
 
         [HttpPost]
-        [Route("{id}")]
         public IActionResult UpdateCurvePoint(int id, [FromBody] CurvePoint curvePoint)
         {
             // TODO: check required fields, if valid call service to update Curve and return Curve list
@@ -71,7 +69,7 @@ namespace Dot.Net.WebApi.Controllers
 
             _curvePointService.Update(curvePoint);
 
-            return Ok(_curvePointService.GetAll());
+            return Ok(_curvePointService.GetAllViewModels());
         }
 
         [HttpDelete]
@@ -81,7 +79,7 @@ namespace Dot.Net.WebApi.Controllers
             // TODO: Find Curve by Id and delete the Curve, return to Curve list
             _curvePointService.Delete(id);
 
-            return Ok(_curvePointService.GetAll());
+            return Ok(_curvePointService.GetAllViewModels());
         }
     }
 }
