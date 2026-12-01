@@ -1,16 +1,17 @@
 using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.Services;
+using Dot.Net.WebApi.Models.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class CurveController : ControllerBase
+    public class CurveController : Controller
     {
-        private readonly CurvePointService _curvePointService;
+        private readonly ICurvePointService _curvePointService;
 
-        public CurveController(CurvePointService curvePointService)
+        public CurveController(ICurvePointService curvePointService)
         {
             _curvePointService = curvePointService;
         }
@@ -19,17 +20,12 @@ namespace Dot.Net.WebApi.Controllers
         [Route("list")]
         public IActionResult Home()
         {
-            return Ok();
+            var result = _curvePointService.GetAllViewModels();
+
+            return Ok(result);
         }
 
-        [HttpGet]
-        [Route("add")]
-        public IActionResult AddCurvePoint([FromBody] CurvePoint curvePoint)
-        {
-            return Ok();
-        }
-
-        [HttpGet]
+        [HttpPost]
         [Route("validate")]
         public IActionResult Validate([FromBody] CurvePoint curvePoint)
         {
@@ -42,7 +38,7 @@ namespace Dot.Net.WebApi.Controllers
 
             var id = _curvePointService.Add(curvePoint);
 
-            return Ok(_curvePointService.GetAllViewModels());
+            return RedirectToAction(nameof(Home));
         }
 
         [HttpGet]
