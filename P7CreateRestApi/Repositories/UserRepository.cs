@@ -1,5 +1,5 @@
 using Dot.Net.WebApi.Data;
-using Dot.Net.WebApi.Domain;
+using Dot.Net.WebApi.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Dot.Net.WebApi.Repositories

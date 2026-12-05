@@ -1,4 +1,4 @@
-using Dot.Net.WebApi.Domain;
+using Dot.Net.WebApi.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers

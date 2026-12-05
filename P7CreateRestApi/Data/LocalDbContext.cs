@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Dot.Net.WebApi.Domain;
+using Dot.Net.WebApi.Models.Entities;
 
 namespace Dot.Net.WebApi.Data
 {
@@ -13,5 +13,6 @@ namespace Dot.Net.WebApi.Data
         }
 
         public DbSet<User> Users { get; set;}
+        public DbSet<CurvePoint> CurvePoints { get; set; }
     }
 }

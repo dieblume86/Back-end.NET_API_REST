@@ -1,4 +1,9 @@
 using Dot.Net.WebApi.Data;
+using Dot.Net.WebApi.Models.Profiles;
+using Dot.Net.WebApi.Models.Services;
+using Dot.Net.WebApi.Models.Services.Interfaces;
+using Dot.Net.WebApi.Repositories;
+using Dot.Net.WebApi.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +18,14 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<LocalDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddTransient<ICurvePointRepository, CurvePointRepository>();
+builder.Services.AddTransient<ICurvePointService, CurvePointService>();
+
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddProfile<CurvePointProfile>();
+});
 
 var app = builder.Build();
 
