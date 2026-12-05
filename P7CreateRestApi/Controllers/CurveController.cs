@@ -1,6 +1,7 @@
 using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.Services;
 using Dot.Net.WebApi.Models.Services.Interfaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
@@ -20,13 +21,11 @@ namespace Dot.Net.WebApi.Controllers
         [Route("list")]
         public IActionResult Home()
         {
-            var result = _curvePointService.GetAllViewModels();
-
-            return Ok(result);
+            return Ok(_curvePointService.GetAllViewModels());
         }
 
         [HttpPost]
-        [Route("validate")]
+        [Route("add")]
         public IActionResult Validate([FromBody] CurvePoint curvePoint)
         {
             // TODO: check data valid and save to db, after saving return curvePoint list
@@ -42,6 +41,7 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpGet]
+        [Route("update")]
         public IActionResult ShowUpdateForm(int id)
         {
             // TODO: get CurvePoint by Id and to model then show to the form
@@ -55,6 +55,7 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpPost]
+        [Route("update")]
         public IActionResult UpdateCurvePoint(int id, [FromBody] CurvePoint curvePoint)
         {
             // TODO: check required fields, if valid call service to update Curve and return Curve list

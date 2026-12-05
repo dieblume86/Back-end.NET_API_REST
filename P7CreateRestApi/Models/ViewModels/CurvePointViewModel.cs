@@ -8,5 +8,9 @@ namespace Dot.Net.WebApi.Models.ViewModels
 
         [Required(ErrorMessage = "Ne doit pas être vide.")]
         public int CurveId { get; set; }
+        public DateTimeOffset? AsOfDate { get; set; }
+        public double? Term { get; set; }
+        public double? CurvePointValue { get; set; }
+        public DateTimeOffset? CreationDate { get; set; }
     }
 }
