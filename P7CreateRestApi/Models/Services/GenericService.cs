@@ -17,14 +17,15 @@ namespace Dot.Net.WebApi.Models.Services
             _mapper = mapper;
         }
 
+        public virtual int Add(ViewModel viewModel)
+        {
+            return Add(AutoMapToEntity(viewModel));
+        }
         public virtual int Add(Entity entity)
         {
             return _repository.Add(entity);
         }
-        public virtual int Add(ViewModel viewModel)
-        {
-            return _repository.Add(AutoMapToEntity(viewModel));
-        }
+   
 
         public virtual Entity GetEntity(int id)
         {
@@ -53,7 +54,7 @@ namespace Dot.Net.WebApi.Models.Services
 
         public virtual void Update(Entity entity)
         {
-            _repository.Update(entity);
+            Update(AutoMapToViewModel(entity));
         }
         public virtual void Update(ViewModel viewModel)
         {

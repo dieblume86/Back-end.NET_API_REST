@@ -14,5 +14,6 @@ namespace Dot.Net.WebApi.Data
 
         public DbSet<User> Users { get; set;}
         public DbSet<CurvePoint> CurvePoints { get; set; }
+        public DbSet<RuleName> RuleNames { get; set; }
     }
 }

@@ -1,59 +1,87 @@
-using Microsoft.AspNetCore.Mvc;
 using Dot.Net.WebApi.Models.Entities;
+using Dot.Net.WebApi.Models.Services;
+using Dot.Net.WebApi.Models.Services.Interfaces;
+using Dot.Net.WebApi.Models.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+using P7CreateRestApi.Migrations;
 
 namespace Dot.Net.WebApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class RuleNameController : ControllerBase
+    public class RuleNameController : GenericEntityController<RuleName, RuleNameViewModel, IRuleNameService>
     {
-        // TODO: Inject RuleName service
+        private readonly IRuleNameService _ruleNameService;
 
-        [HttpGet]
-        [Route("list")]
-        public IActionResult Home()
+        public RuleNameController(IRuleNameService ruleNameService) : base(ruleNameService)
         {
-            // TODO: find all RuleName, add to model
-            return Ok();
+            _ruleNameService = ruleNameService;
         }
 
-        [HttpGet]
-        [Route("add")]
-        public IActionResult AddRuleName([FromBody]RuleName trade)
-        {
-            return Ok();
-        }
+        //[HttpGet]
+        //[Route("list")]
+        //public IActionResult Home()
+        //{
+        //    // TODO: find all RuleName, add to model
+        //    return Ok(_ruleNameService.GetAllViewModels());
+        //}
 
-        [HttpGet]
-        [Route("validate")]
-        public IActionResult Validate([FromBody]RuleName trade)
-        {
-            // TODO: check data valid and save to db, after saving return RuleName list
-            return Ok();
-        }
+        ////[HttpGet]
+        ////[Route("add")]
+        ////public IActionResult AddRuleName([FromBody]RuleName rule)
+        ////{
+        ////    if (!ModelState.IsValid)
+        ////    {
+        ////        return ValidationProblem(ModelState);
+        ////    }
 
-        [HttpGet]
-        [Route("update/{id}")]
-        public IActionResult ShowUpdateForm(int id)
-        {
-            // TODO: get RuleName by Id and to model then show to the form
-            return Ok();
-        }
+        ////    var id = _ruleNameService.Add(rule);
 
-        [HttpPost]
-        [Route("update/{id}")]
-        public IActionResult UpdateRuleName(int id, [FromBody] RuleName rating)
-        {
-            // TODO: check required fields, if valid call service to update RuleName and return RuleName list
-            return Ok();
-        }
+        ////    return RedirectToAction(nameof(Home));
+        ////}
+        //[HttpGet]
+        //public IActionResult Get(int id)
+        //{
+        //    return View(_ruleNameService.GetViewModel(id));
+        //}
 
-        [HttpDelete]
-        [Route("{id}")]
-        public IActionResult DeleteRuleName(int id)
-        {
-            // TODO: Find RuleName by Id and delete the RuleName, return to Rule list
-            return Ok();
-        }
+        //[HttpPost]
+        //[Route("validate")]
+        //public IActionResult Validate([FromBody]RuleName rule)
+        //{
+        //    // TODO: check data valid and save to db, after saving return RuleName list
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return ValidationProblem(ModelState);
+        //    }
+
+        //    var id = _ruleNameService.Add(rule);
+
+        //    return RedirectToAction(nameof(Home));
+        //}
+
+        //[HttpGet]
+        //[Route("update/{id}")]
+        //public IActionResult ShowUpdateForm(int id)
+        //{
+        //    // TODO: get RuleName by Id and to model then show to the form
+        //    return Ok();
+        //}
+
+        //[HttpPost]
+        //[Route("update/{id}")]
+        //public IActionResult UpdateRuleName(int id, [FromBody] RuleName rating)
+        //{
+        //    // TODO: check required fields, if valid call service to update RuleName and return RuleName list
+        //    return Ok();
+        //}
+
+        //[HttpDelete]
+        //[Route("{id}")]
+        //public IActionResult DeleteRuleName(int id)
+        //{
+        //    // TODO: Find RuleName by Id and delete the RuleName, return to Rule list
+        //    return Ok();
+        //}
     }
 }

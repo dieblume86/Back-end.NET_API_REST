@@ -24,6 +24,12 @@ namespace Dot.Net.WebApi.Controllers
             return Ok(_curvePointService.GetAllViewModels());
         }
 
+        [HttpGet]
+        public IActionResult Get(int id)
+        {
+            return View(_curvePointService.GetViewModel(id));
+        }
+
         [HttpPost]
         [Route("add")]
         public IActionResult Validate([FromBody] CurvePoint curvePoint)

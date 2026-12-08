@@ -22,9 +22,13 @@ builder.Services.AddDbContext<LocalDbContext>(options =>
 builder.Services.AddTransient<ICurvePointRepository, CurvePointRepository>();
 builder.Services.AddTransient<ICurvePointService, CurvePointService>();
 
+builder.Services.AddTransient<IRuleNameRepository, RuleNameRepository>();
+builder.Services.AddTransient<IRuleNameService, RuleNameService>();
+
 builder.Services.AddAutoMapper(cfg =>
 {
     cfg.AddProfile<CurvePointProfile>();
+    cfg.AddProfile<RuleNameProfile>();
 });
 
 var app = builder.Build();
