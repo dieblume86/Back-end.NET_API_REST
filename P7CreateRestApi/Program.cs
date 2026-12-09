@@ -27,8 +27,11 @@ builder.Services.AddTransient<IRuleNameService, RuleNameService>();
 
 builder.Services.AddAutoMapper(cfg =>
 {
+    cfg.AddProfile<BidProfile>();
     cfg.AddProfile<CurvePointProfile>();
+    cfg.AddProfile<RatingProfile>();
     cfg.AddProfile<RuleNameProfile>();
+    cfg.AddProfile<TradeProfile>();
 });
 
 var app = builder.Build();

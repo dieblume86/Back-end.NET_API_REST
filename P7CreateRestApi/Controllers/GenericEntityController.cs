@@ -18,15 +18,13 @@ namespace Dot.Net.WebApi.Controllers
         }
 
 
-        [HttpGet]
-        [Route("list")]
+        [HttpGet("list")]
         public virtual IActionResult Home()
         {
             return Ok(_service.GetAllViewModels());
         }
 
-        [HttpPost]
-        [Route("add")]
+        [HttpPost("addEntity")]
         public virtual IActionResult Create([FromBody] TEntity entity)
         {
             // TODO: check data valid and save to db, after saving return curvePoint list
@@ -37,6 +35,20 @@ namespace Dot.Net.WebApi.Controllers
             }
 
             var id = _service.Add(entity);
+
+            return RedirectToAction(nameof(Home));
+        }
+        [HttpPost("addVM")]
+        public virtual IActionResult Create([FromBody] TViewModel vm)
+        {
+            // TODO: check data valid and save to db, after saving return curvePoint list
+
+            if (!ModelState.IsValid)
+            {
+                return ValidationProblem(ModelState);
+            }
+
+            var id = _service.Add(vm);
 
             return RedirectToAction(nameof(Home));
         }

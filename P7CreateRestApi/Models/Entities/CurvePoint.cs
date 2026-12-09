@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace Dot.Net.WebApi.Models.Entities
 {
     public class CurvePoint
