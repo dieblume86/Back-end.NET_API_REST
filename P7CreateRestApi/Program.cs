@@ -19,17 +19,21 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<LocalDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+
 builder.Services.AddTransient<IBidRepository, BidRepository>();
+builder.Services.AddTransient<IBidService, BidService>();
 
 builder.Services.AddTransient<ICurvePointRepository, CurvePointRepository>();
 builder.Services.AddTransient<ICurvePointService, CurvePointService>();
 
 builder.Services.AddTransient<IRatingRepository, RatingRepository>();
+builder.Services.AddTransient<IRatingService, RatingService>();
 
 builder.Services.AddTransient<IRuleNameRepository, RuleNameRepository>();
 builder.Services.AddTransient<IRuleNameService, RuleNameService>();
 
 builder.Services.AddTransient<ITradeRepository, TradeRepository>();
+builder.Services.AddTransient<ITradeService, TradeService>();
 
 
 builder.Services.AddAutoMapper(cfg =>
