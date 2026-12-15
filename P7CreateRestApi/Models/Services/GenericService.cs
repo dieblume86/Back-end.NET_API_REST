@@ -4,107 +4,96 @@ using Dot.Net.WebApi.Repositories.Interfaces;
 
 namespace Dot.Net.WebApi.Models.Services
 {
-    public class GenericService<Entity, ViewModel> : IGenericService<Entity, ViewModel>
-        where Entity : class
-        where ViewModel : class, new()
+    public class GenericService<TEntity, TViewModel>
+        : IGenericService<TEntity, TViewModel>
+        where TEntity : class
+        where TViewModel : class, new()
     {
-        protected readonly IGenericRepository<Entity> _repository;
+        protected readonly IGenericRepository<TEntity> _repository;
         protected readonly IMapper _mapper;
 
-        public GenericService(IGenericRepository<Entity> repository, IMapper mapper)
+        public GenericService(
+            IGenericRepository<TEntity> repository,
+            IMapper mapper)
         {
             _repository = repository;
             _mapper = mapper;
         }
 
-        public virtual int Add(ViewModel viewModel)
+        public virtual async Task<int> AddAsync(TEntity entity)
         {
-            return Add(AutoMapToEntity(viewModel));
-        }
-        public virtual int Add(Entity entity)
-        {
-            return _repository.Add(entity);
-        }
-   
-
-        public virtual Entity GetEntity(int id)
-        {
-            return _repository.Get(id);
-        }
-        public virtual ViewModel GetViewModel(int id)
-        {
-            return AutoMapToViewModel(_repository.Get(id));
-        }
-        public virtual List<Entity> GetAllEntities()
-        {
-            return _repository.GetAll().ToList();
+            return await _repository.AddAsync(entity);
         }
 
-        public virtual List<ViewModel> GetAllViewModels()
+        public virtual async Task<int> AddAsync(TViewModel viewModel)
         {
-            List<ViewModel> viewModels = new();
+            var entity = _mapper.Map<TEntity>(viewModel);
 
-            GetAllEntities().ForEach(entity =>
+            return await _repository.AddAsync(entity);
+        }
+
+        public virtual async Task<TEntity> GetEntityAsync(int id)
+        {
+            return await _repository.GetAsync(id);
+        }
+
+        public virtual async Task<TViewModel> GetViewModelAsync(int id)
+        {
+            var entity = await _repository.GetAsync(id);
+
+            return _mapper.Map<TViewModel>(entity);
+        }
+
+        public virtual async Task<List<TEntity>> GetAllEntitiesAsync()
+        {
+            return await _repository.GetAllAsync();
+        }
+
+        public virtual async Task<List<TViewModel>> GetAllViewModelsAsync()
+        {
+            var entities = await _repository.GetAllAsync();
+
+            return _mapper.Map<List<TViewModel>>(entities);
+        }
+
+        public virtual async Task UpdateAsync(TEntity entity)
+        {
+            await _repository.UpdateAsync(entity);
+        }
+
+        public virtual async Task UpdateAsync(TViewModel viewModel)
+        {
+            var idProperty = viewModel.GetType().GetProperty("Id");
+
+            if (idProperty == null)
             {
-                viewModels.Add(AutoMapToViewModel(entity));
-            });
+                var newEntity = _mapper.Map<TEntity>(viewModel);
 
-            return viewModels;
-        }
-
-        public virtual void Update(Entity entity)
-        {
-            Update(AutoMapToViewModel(entity));
-        }
-        public virtual void Update(ViewModel viewModel)
-        {
-            // Try to retrieve an Id from the ViewModel (convention "Id")
-            var idProp = viewModel?.GetType().GetProperty("Id");
-            if (idProp == null)
-            {
-                // No Id on the ViewModel: legacy behavior (map to a new entity)
-                _repository.Update(AutoMapToEntity(viewModel));
+                await _repository.UpdateAsync(newEntity);
                 return;
             }
 
-            var idObj = idProp.GetValue(viewModel);
-            int id = Convert.ToInt32(idObj ?? 0);
+            var idValue = idProperty.GetValue(viewModel);
+            var id = Convert.ToInt32(idValue ?? 0);
 
             if (id == 0)
             {
-                // Id not provided: fallback to Add to avoid incorrect insertion
-                _repository.Add(AutoMapToEntity(viewModel));
+                var newEntity = _mapper.Map<TEntity>(viewModel);
+
+                await _repository.AddAsync(newEntity);
                 return;
             }
 
-            // Retrieve the existing entity and map the VM values onto it
-            var existing = _repository.Get(id);
-            if (existing == null)
-            {
-                // If not found, create anyway (or throw an exception according to policy)
-                _repository.Add(AutoMapToEntity(viewModel));
-                return;
-            }
+            var existingEntity = await _repository.GetAsync(id);
 
-            // Map the properties from the ViewModel onto the existing entity — preserve the Id
-            _mapper.Map(viewModel, existing);
+            _mapper.Map(viewModel, existingEntity);
 
-            _repository.Update(existing);
+            await _repository.UpdateAsync(existingEntity);
         }
 
-        public virtual void Delete(int id)
+        public virtual async Task DeleteAsync(int id)
         {
-            _repository.Delete(id);
-        }
-
-
-        private Entity AutoMapToEntity(ViewModel viewModel)
-        {
-            return _mapper.Map<Entity>(viewModel);
-        }
-        private ViewModel AutoMapToViewModel(Entity entity)
-        {
-            return _mapper.Map<ViewModel>(entity);
+            await _repository.DeleteAsync(id);
         }
     }
 }

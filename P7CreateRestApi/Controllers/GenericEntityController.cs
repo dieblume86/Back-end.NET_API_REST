@@ -5,7 +5,8 @@ namespace Dot.Net.WebApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class GenericEntityController<TEntity, TViewModel, TService> : Controller
+    public class GenericEntityController<TEntity, TViewModel, TService>
+        : ControllerBase
         where TEntity : class
         where TViewModel : class, new()
         where TService : IGenericService<TEntity, TViewModel>
@@ -17,78 +18,81 @@ namespace Dot.Net.WebApi.Controllers
             _service = service;
         }
 
-
         [HttpGet("list")]
-        public virtual IActionResult Home()
+        public virtual async Task<IActionResult> Home()
         {
-            return Ok(_service.GetAllViewModels());
+            var viewModels = await _service.GetAllViewModelsAsync();
+
+            return Ok(viewModels);
         }
 
         [HttpPost("addEntity")]
-        public virtual IActionResult Create([FromBody] TEntity entity)
+        public virtual async Task<IActionResult> Create(
+            [FromBody] TEntity entity)
         {
-            // TODO: check data valid and save to db, after saving return curvePoint list
-
             if (!ModelState.IsValid)
             {
                 return ValidationProblem(ModelState);
             }
 
-            var id = _service.Add(entity);
+            var id = await _service.AddAsync(entity);
 
-            return RedirectToAction(nameof(Home));
+            return CreatedAtAction(
+                nameof(Read),
+                new { id },
+                entity);
         }
+
         [HttpPost("addVM")]
-        public virtual IActionResult Create([FromBody] TViewModel vm)
+        public virtual async Task<IActionResult> Create(
+            [FromBody] TViewModel viewModel)
         {
-            // TODO: check data valid and save to db, after saving return curvePoint list
-
             if (!ModelState.IsValid)
             {
                 return ValidationProblem(ModelState);
             }
 
-            var id = _service.Add(vm);
+            var id = await _service.AddAsync(viewModel);
 
-            return RedirectToAction(nameof(Home));
+            return CreatedAtAction(
+                nameof(Read),
+                new { id },
+                viewModel);
         }
 
-        [HttpGet]
-        public virtual IActionResult Read(int id)
+        [HttpGet("{id:int}")]
+        public virtual async Task<IActionResult> Read(int id)
         {
-            // TODO: get Entity by Id and to model then show to the form
+            var viewModel = await _service.GetViewModelAsync(id);
 
-            var vm = _service.GetViewModel(id);
-
-            if (vm == null)
-                return NotFound();
-
-            return Ok(_service.GetViewModel(id));
+            return Ok(viewModel);
         }
 
-        [HttpPost]
-        [Route("update")]
-        public virtual IActionResult Update(int id, [FromBody] TEntity entity)
+        [HttpPut("{id:int}")]
+        public virtual async Task<IActionResult> Update(
+            int id,
+            [FromBody] TEntity entity)
         {
-            // TODO: check required fields, if valid call service to update Entity and return Entity list
             if (!ModelState.IsValid)
             {
                 return ValidationProblem(ModelState);
             }
 
-            _service.Update(entity);
+            await _service.UpdateAsync(entity);
 
-            return Ok(_service.GetAllViewModels());
+            var viewModels = await _service.GetAllViewModelsAsync();
+
+            return Ok(viewModels);
         }
 
-        [HttpDelete]
-        [Route("{id}")]
-        public virtual IActionResult Delete(int id)
+        [HttpDelete("{id:int}")]
+        public virtual async Task<IActionResult> Delete(int id)
         {
-            // TODO: Find Entity by Id and delete the Entity, return to Entity list
-            _service.Delete(id);
+            await _service.DeleteAsync(id);
 
-            return Ok(_service.GetAllViewModels());
+            var viewModels = await _service.GetAllViewModelsAsync();
+
+            return Ok(viewModels);
         }
     }
 }

@@ -1,11 +1,15 @@
 ﻿namespace Dot.Net.WebApi.Repositories.Interfaces
 {
-    public interface IGenericRepository<T> where T : class
+    public interface IGenericRepository<T>
+        where T : class
     {
-        int Add(T entity);
-        T Get(int id);
-        IEnumerable<T> GetAll();
-        void Update(T entity);
-        void Delete(int id);
+        Task<int> AddAsync(T entity);
+
+        Task<T> GetAsync(int id);
+        Task<List<T>> GetAllAsync();
+
+        Task UpdateAsync(T entity);
+
+        Task DeleteAsync(int id);
     }
 }

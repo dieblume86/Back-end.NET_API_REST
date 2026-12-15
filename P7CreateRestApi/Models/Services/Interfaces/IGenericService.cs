@@ -1,21 +1,21 @@
 ﻿namespace Dot.Net.WebApi.Models.Services.Interfaces
 {
-    public interface IGenericService<Entity, ViewModel>
-        where Entity : class
-        where ViewModel : class
+    public interface IGenericService<TEntity, TViewModel>
+        where TEntity : class
+        where TViewModel : class
     {
-        int Add(Entity entity);
-        int Add(ViewModel viewModel);
+        Task<int> AddAsync(TEntity entity);
+        Task<int> AddAsync(TViewModel viewModel);
 
-        Entity GetEntity(int id);
-        ViewModel GetViewModel(int id);
+        Task<TEntity> GetEntityAsync(int id);
+        Task<TViewModel> GetViewModelAsync(int id);
 
-        List<Entity> GetAllEntities();
-        List<ViewModel> GetAllViewModels();
+        Task<List<TEntity>> GetAllEntitiesAsync();
+        Task<List<TViewModel>> GetAllViewModelsAsync();
 
-        void Update(Entity entity);
-        void Update(ViewModel viewModel);
+        Task UpdateAsync(TEntity entity);
+        Task UpdateAsync(TViewModel viewModel);
 
-        void Delete(int id);
+        Task DeleteAsync(int id);
     }
 }

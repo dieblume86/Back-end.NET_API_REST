@@ -1,60 +1,78 @@
 ﻿using Dot.Net.WebApi.Data;
 using Dot.Net.WebApi.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Dot.Net.WebApi.Repositories
 {
-    public class GenericRepository<T> : IGenericRepository<T> where T : class
+    public class GenericRepository<T> : IGenericRepository<T>
+        where T : class
     {
         protected readonly LocalDbContext _context;
+
         public GenericRepository(LocalDbContext context)
         {
             _context = context;
         }
 
-        public virtual int Add(T entity)
+        public virtual async Task<int> AddAsync(T entity)
         {
-            var entry = _context.Set<T>().Add(entity);
-            _context.SaveChanges();
+            var entry = await _context.Set<T>().AddAsync(entity);
 
-            var pk = entry.Metadata.FindPrimaryKey();
-            if (pk != null && pk.Properties.Count > 0)
+            await _context.SaveChangesAsync();
+
+            var primaryKey = entry.Metadata.FindPrimaryKey();
+
+            if (primaryKey != null && primaryKey.Properties.Count > 0)
             {
-                var keyName = pk.Properties[0].Name;
-                var prop = entry.Property(keyName);
-                if (prop != null && prop.CurrentValue != null)
+                var keyName = primaryKey.Properties[0].Name;
+                var property = entry.Property(keyName);
+
+                if (property.CurrentValue != null)
                 {
-                    return Convert.ToInt32(prop.CurrentValue);
+                    return Convert.ToInt32(property.CurrentValue);
                 }
             }
 
             return 0;
         }
-        public virtual T Get(int id)
+
+        public virtual async Task<T> GetAsync(int id)
         {
-            var entity = _context.Set<T>().Find(id);
+            var entity = await _context.Set<T>().FindAsync(id);
+
             if (entity == null)
             {
-                throw new InvalidOperationException($"L'entité de type {typeof(T).Name} avec l'identifiant {id} est introuvable.");
+                throw new InvalidOperationException(
+                    $"The entity of type {typeof(T).Name} with ID {id} was not found.");
             }
+
             return entity;
         }
-        public virtual IEnumerable<T> GetAll()
+
+        public virtual async Task<List<T>> GetAllAsync()
         {
-            return _context.Set<T>().ToList();
+            return await _context.Set<T>().ToListAsync();
         }
-        public virtual void Update(T entity)
+
+        public virtual async Task UpdateAsync(T entity)
         {
             _context.Set<T>().Update(entity);
-            _context.SaveChanges();
+
+            await _context.SaveChangesAsync();
         }
-        public virtual void Delete(int id)
+
+        public virtual async Task DeleteAsync(int id)
         {
-            var entity = _context.Set<T>().Find(id);
+            var entity = await _context.Set<T>().FindAsync(id);
+
             if (entity == null)
+            {
                 return;
+            }
 
             _context.Set<T>().Remove(entity);
-            _context.SaveChanges();
+
+            await _context.SaveChangesAsync();
         }
     }
 }
