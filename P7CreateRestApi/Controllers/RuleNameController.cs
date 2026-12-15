@@ -1,9 +1,7 @@
 using Dot.Net.WebApi.Models.Entities;
-using Dot.Net.WebApi.Models.Services;
 using Dot.Net.WebApi.Models.Services.Interfaces;
 using Dot.Net.WebApi.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using P7CreateRestApi.Migrations;
 
 namespace Dot.Net.WebApi.Controllers
 {
@@ -11,11 +9,8 @@ namespace Dot.Net.WebApi.Controllers
     [Route("[controller]")]
     public class RuleNameController : GenericEntityController<RuleName, RuleNameViewModel, IRuleNameService>
     {
-        private readonly IRuleNameService _ruleNameService;
-
         public RuleNameController(IRuleNameService ruleNameService) : base(ruleNameService)
         {
-            _ruleNameService = ruleNameService;
         }
 
         //[HttpGet]

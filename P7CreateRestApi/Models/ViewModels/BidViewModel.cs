@@ -1,7 +1,6 @@
 ﻿using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.Enums;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using System.ComponentModel.DataAnnotations;
 
 namespace Dot.Net.WebApi.Models.ViewModels
 {
