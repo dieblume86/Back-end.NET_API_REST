@@ -1,4 +1,6 @@
-﻿using Dot.Net.WebApi.Models.Services.Interfaces;
+﻿using Dot.Net.WebApi.Models.Services;
+using Dot.Net.WebApi.Models.Services.Interfaces;
+using Dot.Net.WebApi.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
@@ -18,17 +20,20 @@ namespace Dot.Net.WebApi.Controllers
             _service = service;
         }
 
-        [HttpGet("list")]
-        public virtual async Task<IActionResult> Home()
+        [HttpGet("listEntity")]
+        public virtual async Task<IActionResult> HomeEntity()
         {
-            var viewModels = await _service.GetAllViewModelsAsync();
+            return Ok(await _service.GetAllEntitiesAsync());
+        }
 
-            return Ok(viewModels);
+        [HttpGet("listViewModel")]
+        public virtual async Task<IActionResult> HomeViewModel()
+        {
+            return Ok(await GetViewModelListAsync());
         }
 
         [HttpPost("addEntity")]
-        public virtual async Task<IActionResult> Create(
-            [FromBody] TEntity entity)
+        public virtual async Task<IActionResult> Create([FromBody] TEntity entity)
         {
             if (!ModelState.IsValid)
             {
@@ -37,15 +42,16 @@ namespace Dot.Net.WebApi.Controllers
 
             var id = await _service.AddAsync(entity);
 
-            return CreatedAtAction(
-                nameof(Read),
-                new { id },
-                entity);
+            //return CreatedAtAction(
+            //    nameof(Read),
+            //    new { id },
+            //    entity);
+
+            return Ok(await GetViewModelListAsync());
         }
 
-        [HttpPost("addVM")]
-        public virtual async Task<IActionResult> Create(
-            [FromBody] TViewModel viewModel)
+        [HttpPost("addVm")]
+        public virtual async Task<IActionResult> Create([FromBody] TViewModel viewModel)
         {
             if (!ModelState.IsValid)
             {
@@ -54,10 +60,12 @@ namespace Dot.Net.WebApi.Controllers
 
             var id = await _service.AddAsync(viewModel);
 
-            return CreatedAtAction(
-                nameof(Read),
-                new { id },
-                viewModel);
+            //return CreatedAtAction(
+            //    nameof(Read),
+            //    new { id },
+            //    viewModel);
+
+            return Ok(await GetViewModelListAsync());
         }
 
         [HttpGet("{id:int}")]
@@ -80,9 +88,7 @@ namespace Dot.Net.WebApi.Controllers
 
             await _service.UpdateAsync(entity);
 
-            var viewModels = await _service.GetAllViewModelsAsync();
-
-            return Ok(viewModels);
+            return Ok(await GetViewModelListAsync());
         }
 
         [HttpDelete("{id:int}")]
@@ -90,9 +96,13 @@ namespace Dot.Net.WebApi.Controllers
         {
             await _service.DeleteAsync(id);
 
-            var viewModels = await _service.GetAllViewModelsAsync();
+            return Ok(await GetViewModelListAsync());
+        }
 
-            return Ok(viewModels);
+
+        private async Task<List<TViewModel>> GetViewModelListAsync()
+        {
+            return await _service.GetAllViewModelsAsync();
         }
     }
 }

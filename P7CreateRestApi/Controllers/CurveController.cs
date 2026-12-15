@@ -19,10 +19,8 @@ namespace Dot.Net.WebApi.Controllers
         [HttpGet("list")]
         public async Task<IActionResult> Home()
         {
-            return Ok(await GetListAsync());
+            return Ok(await GetViewModelListAsync());
         }
-
-
 
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get(int id)
@@ -40,8 +38,7 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpPost("add")]
-        public async Task<IActionResult> Validate(
-            [FromBody] CurvePoint curvePoint)
+        public async Task<IActionResult> Validate([FromBody] CurvePoint curvePoint)
         {
             // TODO: check data valid and save to db, after saving return bid list
 
@@ -52,13 +49,11 @@ namespace Dot.Net.WebApi.Controllers
 
             await _curvePointService.AddAsync(curvePoint);
 
-            return Ok(await GetListAsync());
+            return Ok(await GetViewModelListAsync());
         }
 
         [HttpPut("update/{id:int}")]
-        public async Task<IActionResult> UpdateCurvePoint(
-            int id,
-            [FromBody] CurvePoint curvePoint)
+        public async Task<IActionResult> UpdateCurvePoint(int id, [FromBody] CurvePoint curvePoint)
         {
             // TODO: check required fields, if valid call service to update Curve and return Curve list
 
@@ -71,21 +66,21 @@ namespace Dot.Net.WebApi.Controllers
 
             await _curvePointService.UpdateAsync(curvePoint);
 
-            return Ok(await GetListAsync());
+            return Ok(await GetViewModelListAsync());
         }
 
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteCurvePoint(int id)
-        {      
+        {
             // TODO: Find Curve by Id and delete the Curve, return to Curve list
 
             await _curvePointService.DeleteAsync(id);
 
-            return Ok(await GetListAsync());
+            return Ok(await GetViewModelListAsync());
         }
 
 
-        private async Task<List<CurvePointViewModel>> GetListAsync()
+        private async Task<List<CurvePointViewModel>> GetViewModelListAsync()
         {
             return await _curvePointService.GetAllViewModelsAsync();
         }
