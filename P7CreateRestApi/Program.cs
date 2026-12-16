@@ -45,6 +45,9 @@ builder.Services.AddAutoMapper(cfg =>
     cfg.AddProfile<TradeProfile>();
 });
 
+builder.Services.AddAuthentication();
+builder.Services.AddAuthentication().AddJwtBearer();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
