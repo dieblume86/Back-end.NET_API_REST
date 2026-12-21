@@ -4,7 +4,7 @@ using Dot.Net.WebApi.Repositories.Interfaces;
 
 namespace Dot.Net.WebApi.Repositories
 {
-    public class BidRepository : GenericRepository<Bid>, IBidRepository
+    public class BidRepository : GenericRepository<BidList>, IBidRepository
     {
         public BidRepository(LocalDbContext context) : base(context)
         {

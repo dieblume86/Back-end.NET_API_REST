@@ -7,6 +7,5 @@ namespace Dot.Net.WebApi.Models.Entities
         public string SandPRating{ get; set; }
         public string FitchRating{ get; set; }
         public int? OrderNumber { get; set; }
-        //public byte? OrderNumber{ get; set; }
     }
 }

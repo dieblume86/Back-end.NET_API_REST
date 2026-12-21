@@ -8,8 +8,8 @@ namespace Dot.Net.WebApi.Models.Profiles
     {
         public BidProfile()
         {
-            CreateMap<Bid, BidViewModel>();
-            CreateMap<BidViewModel, Bid>()
+            CreateMap<BidList, BidViewModel>();
+            CreateMap<BidViewModel, BidList>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
         }
     }

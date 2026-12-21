@@ -7,7 +7,7 @@ namespace Dot.Net.WebApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class BidListController : GenericEntityController<Bid, BidViewModel, IBidService>
+    public class BidListController : GenericEntityController<BidList, BidViewModel, IBidService>
     {
         public BidListController(IBidService bidService) : base(bidService)
         {
