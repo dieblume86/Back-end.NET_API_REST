@@ -23,6 +23,9 @@ builder.Services.AddDbContext<LocalDbContext>(options =>
 
 builder.Services.AddIdentity<User, IdentityRole>().AddEntityFrameworkStores<LocalDbContext>();
 
+builder.Services.AddTransient<IUserRepository, UserRepository>();
+builder.Services.AddTransient<IUserService, UserService>();
+
 builder.Services.AddTransient<IBidListRepository, BidListRepository>();
 builder.Services.AddTransient<IBidListService, BidListService>();
 
@@ -41,6 +44,7 @@ builder.Services.AddTransient<ITradeService, TradeService>();
 
 builder.Services.AddAutoMapper(cfg =>
 {
+    cfg.AddProfile<UserProfile>();
     cfg.AddProfile<BidListProfile>();
     cfg.AddProfile<CurvePointProfile>();
     cfg.AddProfile<RatingProfile>();

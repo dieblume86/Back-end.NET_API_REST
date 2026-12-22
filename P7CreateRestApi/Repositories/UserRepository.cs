@@ -1,36 +1,13 @@
 using Dot.Net.WebApi.Data;
 using Dot.Net.WebApi.Models.Entities;
-using Microsoft.EntityFrameworkCore;
+using Dot.Net.WebApi.Repositories.Interfaces;
 
 namespace Dot.Net.WebApi.Repositories
 {
-    public class UserRepository
+    public class UserRepository : GenericRepository<User>, IUserRepository
     {
-        public LocalDbContext DbContext { get; }
-
-        public UserRepository(LocalDbContext dbContext)
+        public UserRepository(LocalDbContext context) : base(context)
         {
-            DbContext = dbContext;
-        }
-
-        public User FindByUserName(string userName)
-        {
-            return DbContext.Users.Where(user => user.UserName == userName)
-                                  .FirstOrDefault();
-        }
-
-        public async Task<List<User>> FindAll()
-        {
-            return await DbContext.Users.ToListAsync();
-        }
-
-        public void Add(User user)
-        {
-        }
-
-        public User FindById(int id)
-        {
-            return null;
         }
     }
 }
