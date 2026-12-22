@@ -7,82 +7,85 @@ namespace Dot.Net.WebApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class CurveController : ControllerBase
+    public class CurveController : GenericEntityController<CurvePoint, CurvePointViewModel, ICurvePointService>
     {
-        private readonly ICurvePointService _curvePointService;
-
-        public CurveController(ICurvePointService curvePointService)
+        public CurveController(ICurvePointService curvePointService) : base(curvePointService)
         {
-            _curvePointService = curvePointService;
         }
+        //private readonly ICurvePointService _curvePointService;
 
-        [HttpGet("list")]
-        public async Task<IActionResult> Home()
-        {
-            return Ok(await GetViewModelListAsync());
-        }
+        //public CurveController(ICurvePointService curvePointService)
+        //{
+        //    _curvePointService = curvePointService;
+        //}
 
-        [HttpGet("{id:int}")]
-        public async Task<IActionResult> Get(int id)
-        {
-            // TODO: get CurvePoint by Id and to model then show to the form
+        //[HttpGet("list")]
+        //public async Task<IActionResult> Home()
+        //{
+        //    return Ok(await GetViewModelListAsync());
+        //}
 
-            var viewModel = await _curvePointService.GetViewModelAsync(id);
+        //[HttpGet("{id:int}")]
+        //public async Task<IActionResult> Get(int id)
+        //{
+        //    // TODO: get CurvePoint by Id and to model then show to the form
 
-            if (viewModel == null)
-            {
-                return NotFound();
-            }
+        //    var viewModel = await _curvePointService.GetViewModelAsync(id);
 
-            return Ok(viewModel);
-        }
+        //    if (viewModel == null)
+        //    {
+        //        return NotFound();
+        //    }
 
-        [HttpPost("add")]
-        public async Task<IActionResult> Validate([FromBody] CurvePoint curvePoint)
-        {
-            // TODO: check data valid and save to db, after saving return bid list
+        //    return Ok(viewModel);
+        //}
 
-            if (!ModelState.IsValid)
-            {
-                return ValidationProblem(ModelState);
-            }
+        //[HttpPost("add")]
+        //public async Task<IActionResult> Validate([FromBody] CurvePoint curvePoint)
+        //{
+        //    // TODO: check data valid and save to db, after saving return bid list
 
-            await _curvePointService.AddAsync(curvePoint);
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return ValidationProblem(ModelState);
+        //    }
 
-            return Ok(await GetViewModelListAsync());
-        }
+        //    await _curvePointService.AddAsync(curvePoint);
 
-        [HttpPut("update/{id:int}")]
-        public async Task<IActionResult> UpdateCurvePoint(int id, [FromBody] CurvePoint curvePoint)
-        {
-            // TODO: check required fields, if valid call service to update Curve and return Curve list
+        //    return Ok(await GetViewModelListAsync());
+        //}
 
-            if (!ModelState.IsValid)
-            {
-                return ValidationProblem(ModelState);
-            }
+        //[HttpPut("update/{id:int}")]
+        //public async Task<IActionResult> UpdateCurvePoint(int id, [FromBody] CurvePoint curvePoint)
+        //{
+        //    // TODO: check required fields, if valid call service to update Curve and return Curve list
 
-            curvePoint.Id = id;
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return ValidationProblem(ModelState);
+        //    }
 
-            await _curvePointService.UpdateAsync(curvePoint);
+        //    curvePoint.Id = id;
 
-            return Ok(await GetViewModelListAsync());
-        }
+        //    await _curvePointService.UpdateAsync(curvePoint);
 
-        [HttpDelete("{id:int}")]
-        public async Task<IActionResult> DeleteCurvePoint(int id)
-        {
-            // TODO: Find Curve by Id and delete the Curve, return to Curve list
+        //    return Ok(await GetViewModelListAsync());
+        //}
 
-            await _curvePointService.DeleteAsync(id);
+        //[HttpDelete("{id:int}")]
+        //public async Task<IActionResult> DeleteCurvePoint(int id)
+        //{
+        //    // TODO: Find Curve by Id and delete the Curve, return to Curve list
 
-            return Ok(await GetViewModelListAsync());
-        }
+        //    await _curvePointService.DeleteAsync(id);
+
+        //    return Ok(await GetViewModelListAsync());
+        //}
 
 
-        private async Task<List<CurvePointViewModel>> GetViewModelListAsync()
-        {
-            return await _curvePointService.GetAllViewModelsAsync();
-        }
+        //private async Task<List<CurvePointViewModel>> GetViewModelListAsync()
+        //{
+        //    return await _curvePointService.GetAllViewModelsAsync();
+        //}
     }
 }
