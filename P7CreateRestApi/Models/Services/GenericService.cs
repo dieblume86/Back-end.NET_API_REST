@@ -29,7 +29,7 @@ namespace Dot.Net.WebApi.Models.Services
         {
             var entity = _mapper.Map<TEntity>(viewModel);
 
-            return await _repository.AddAsync(entity);
+            return await AddAsync(entity);
         }
 
         public virtual async Task<TEntity> GetEntityAsync(int id)
@@ -39,7 +39,7 @@ namespace Dot.Net.WebApi.Models.Services
 
         public virtual async Task<TViewModel> GetViewModelAsync(int id)
         {
-            var entity = await _repository.GetAsync(id);
+            var entity = await GetEntityAsync(id);
 
             return _mapper.Map<TViewModel>(entity);
         }
@@ -51,7 +51,7 @@ namespace Dot.Net.WebApi.Models.Services
 
         public virtual async Task<List<TViewModel>> GetAllViewModelsAsync()
         {
-            var entities = await _repository.GetAllAsync();
+            var entities = await GetAllEntitiesAsync();
 
             return _mapper.Map<List<TViewModel>>(entities);
         }
@@ -69,7 +69,7 @@ namespace Dot.Net.WebApi.Models.Services
             {
                 var newEntity = _mapper.Map<TEntity>(viewModel);
 
-                await _repository.UpdateAsync(newEntity);
+                await UpdateAsync(newEntity);
                 return;
             }
 
@@ -80,15 +80,15 @@ namespace Dot.Net.WebApi.Models.Services
             {
                 var newEntity = _mapper.Map<TEntity>(viewModel);
 
-                await _repository.AddAsync(newEntity);
+                await AddAsync(newEntity);
                 return;
             }
 
-            var existingEntity = await _repository.GetAsync(id);
+            var existingEntity = await GetEntityAsync(id);
 
             _mapper.Map(viewModel, existingEntity);
 
-            await _repository.UpdateAsync(existingEntity);
+            await UpdateAsync(existingEntity);
         }
 
         public virtual async Task DeleteAsync(int id)

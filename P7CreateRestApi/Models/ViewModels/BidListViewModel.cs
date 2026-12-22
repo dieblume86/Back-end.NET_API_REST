@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Dot.Net.WebApi.Models.ViewModels
 {
-    public class BidViewModel
+    public class BidListViewModel
     {
         public int Id { get; set; }
 

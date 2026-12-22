@@ -20,8 +20,8 @@ builder.Services.AddDbContext<LocalDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 
-builder.Services.AddTransient<IBidRepository, BidRepository>();
-builder.Services.AddTransient<IBidService, BidService>();
+builder.Services.AddTransient<IBidListRepository, BidRepository>();
+builder.Services.AddTransient<IBidListService, BidListService>();
 
 builder.Services.AddTransient<ICurvePointRepository, CurvePointRepository>();
 builder.Services.AddTransient<ICurvePointService, CurvePointService>();
@@ -38,7 +38,7 @@ builder.Services.AddTransient<ITradeService, TradeService>();
 
 builder.Services.AddAutoMapper(cfg =>
 {
-    cfg.AddProfile<BidProfile>();
+    cfg.AddProfile<BidListProfile>();
     cfg.AddProfile<CurvePointProfile>();
     cfg.AddProfile<RatingProfile>();
     cfg.AddProfile<RuleNameProfile>();

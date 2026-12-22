@@ -4,12 +4,12 @@ using Dot.Net.WebApi.Models.ViewModels;
 
 namespace Dot.Net.WebApi.Models.Profiles
 {
-    public class BidProfile : Profile
+    public class BidListProfile : Profile
     {
-        public BidProfile()
+        public BidListProfile()
         {
-            CreateMap<BidList, BidViewModel>();
-            CreateMap<BidViewModel, BidList>()
+            CreateMap<BidList, BidListViewModel>();
+            CreateMap<BidListViewModel, BidList>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
         }
     }

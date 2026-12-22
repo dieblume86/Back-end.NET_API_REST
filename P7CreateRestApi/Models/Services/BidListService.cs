@@ -5,9 +5,9 @@ using Dot.Net.WebApi.Models.ViewModels;
 using AutoMapper;
 namespace Dot.Net.WebApi.Models.Services
 {
-    public class BidService : GenericService<BidList, BidViewModel>, IBidService
+    public class BidListService : GenericService<BidList, BidListViewModel>, IBidListService
     {
-        public BidService(IBidRepository repository, IMapper mapper) : base(repository, mapper)
+        public BidListService(IBidListRepository repository, IMapper mapper) : base(repository, mapper)
         {
         }
     }

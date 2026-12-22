@@ -1,6 +1,4 @@
-﻿using Dot.Net.WebApi.Models.Services;
-using Dot.Net.WebApi.Models.Services.Interfaces;
-using Dot.Net.WebApi.Models.ViewModels;
+﻿using Dot.Net.WebApi.Models.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
@@ -20,37 +18,13 @@ namespace Dot.Net.WebApi.Controllers
             _service = service;
         }
 
-        [HttpGet("listEntity")]
-        public virtual async Task<IActionResult> HomeEntity()
-        {
-            return Ok(await _service.GetAllEntitiesAsync());
-        }
-
-        [HttpGet("listViewModel")]
+        [HttpGet("List")]
         public virtual async Task<IActionResult> HomeViewModel()
         {
             return Ok(await GetViewModelListAsync());
         }
 
-        [HttpPost("addEntity")]
-        public virtual async Task<IActionResult> Create([FromBody] TEntity entity)
-        {
-            if (!ModelState.IsValid)
-            {
-                return ValidationProblem(ModelState);
-            }
-
-            var id = await _service.AddAsync(entity);
-
-            //return CreatedAtAction(
-            //    nameof(Read),
-            //    new { id },
-            //    entity);
-
-            return Ok(await GetViewModelListAsync());
-        }
-
-        [HttpPost("addVm")]
+        [HttpPost()]
         public virtual async Task<IActionResult> Create([FromBody] TViewModel viewModel)
         {
             if (!ModelState.IsValid)
@@ -68,7 +42,7 @@ namespace Dot.Net.WebApi.Controllers
             return Ok(await GetViewModelListAsync());
         }
 
-        [HttpGet("{id:int}")]
+        [HttpGet("{id}")]
         public virtual async Task<IActionResult> Read(int id)
         {
             var viewModel = await _service.GetViewModelAsync(id);
@@ -76,22 +50,20 @@ namespace Dot.Net.WebApi.Controllers
             return Ok(viewModel);
         }
 
-        [HttpPut("{id:int}")]
-        public virtual async Task<IActionResult> Update(
-            int id,
-            [FromBody] TEntity entity)
+        [HttpPut()]
+        public virtual async Task<IActionResult> Update([FromBody] TViewModel viewModel)
         {
             if (!ModelState.IsValid)
             {
                 return ValidationProblem(ModelState);
             }
 
-            await _service.UpdateAsync(entity);
+            await _service.UpdateAsync(viewModel);
 
             return Ok(await GetViewModelListAsync());
         }
 
-        [HttpDelete("{id:int}")]
+        [HttpDelete("{id}")]
         public virtual async Task<IActionResult> Delete(int id)
         {
             await _service.DeleteAsync(id);

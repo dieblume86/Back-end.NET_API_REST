@@ -2,7 +2,7 @@
 
 namespace Dot.Net.WebApi.Repositories.Interfaces
 {
-    public interface IBidRepository : IGenericRepository<BidList>
+    public interface IBidListRepository : IGenericRepository<BidList>
     {
     }
 }
