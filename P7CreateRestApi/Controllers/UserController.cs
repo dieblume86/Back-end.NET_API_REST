@@ -2,6 +2,8 @@ using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.Services.Interfaces;
 using Dot.Net.WebApi.Models.ViewModels;
 using Dot.Net.WebApi.Repositories;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
@@ -10,82 +12,58 @@ namespace Dot.Net.WebApi.Controllers
     [Route("[controller]")]
     public class UserController : GenericEntityController<User, UserViewModel, IUserService>
     {
-        public UserController(IUserService userService) : base(userService)
+        private readonly UserManager<User> _userManager;
+
+        public UserController(UserManager<User> userManager, IUserService userService) : base(userService)
         {
+            _userManager = userManager;
         }
 
-        //private UserRepository _userRepository;
 
-        //public UserController(UserRepository userRepository)
-        //{
-        //    _userRepository = userRepository;
-        //}
+        [HttpPost("Register")]
+        public async Task<IActionResult> Register(RegisterRequest request)
+        {
+            var user = new User
+            {
+                UserName = request.Email,
+                Email = request.Email,
+            };
 
-        //[HttpGet]
-        //[Route("list")]
-        //public IActionResult Home()
-        //{
-        //    return Ok();
-        //}
+            var creationResult = await _userManager.CreateAsync(
+                user,
+                request.Password);
 
-        //[HttpGet]
-        //[Route("add")]
-        //public IActionResult AddUser([FromBody]User user)
-        //{
-        //    return Ok();
-        //}
+            if (!creationResult.Succeeded)
+            {
+                return BadRequest(creationResult.Errors);
+            }
 
-        //[HttpGet]
-        //[Route("validate")]
-        //public IActionResult Validate([FromBody]User user)
-        //{
-        //    if (!ModelState.IsValid)
-        //    {
-        //        return BadRequest();
-        //    }
+            var roleResult = await _userManager.AddToRoleAsync(
+                user,
+                request.Role);
 
-        //   _userRepository.Add(user);
+            if (!roleResult.Succeeded)
+            {
+                await _userManager.DeleteAsync(user);
+                return BadRequest(roleResult.Errors);
+            }
 
-        //    return Ok();
-        //}
+            return Ok(new
+            {
+                user.Id,
+                user.Email,
+                Role = request.Role
+            });
+        }
+    }
 
-        //[HttpGet]
-        //[Route("update/{id}")]
-        //public IActionResult ShowUpdateForm(int id)
-        //{
-        //    User user = _userRepository.FindById(id);
 
-        //    if (user == null)
-        //        throw new ArgumentException("Invalid user Id:" + id);
+    public sealed class RegisterRequest
+    {
+        public string Email { get; set; } = string.Empty;
 
-        //    return Ok();
-        //}
+        public string Password { get; set; } = string.Empty;
 
-        //[HttpPost]
-        //[Route("update/{id}")]
-        //public IActionResult UpdateUser(int id, [FromBody] User user)
-        //{
-        //    // TODO: check required fields, if valid call service to update Trade and return Trade list
-        //    return Ok();
-        //}
-
-        //[HttpDelete]
-        //[Route("{id}")]
-        //public IActionResult DeleteUser(int id)
-        //{
-        //    User user = _userRepository.FindById(id);
-
-        //    if (user == null)
-        //        throw new ArgumentException("Invalid user Id:" + id);
-
-        //    return Ok();
-        //}
-
-        //[HttpGet]
-        //[Route("/secure/article-details")]
-        //public async Task<ActionResult<List<User>>> GetAllUserArticles()
-        //{
-        //    return Ok();
-        //}
+        public string Role { get; set; } = "User";
     }
 }
