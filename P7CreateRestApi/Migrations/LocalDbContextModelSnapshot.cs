@@ -22,6 +22,98 @@ namespace P7CreateRestApi.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
+            modelBuilder.Entity("Dot.Net.WebApi.Models.Entities.BidList", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<int?>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("Ask")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("AskQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Benchmark")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("Bid")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTimeOffset?>("BidListDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<decimal?>("BidQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("BidSecurity")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BidStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BidType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Book")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Commentary")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreationName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DealName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DealType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("RevisionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("RevisionName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Side")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SourceListId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TraderId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId");
+
+                    b.HasIndex("TraderId");
+
+                    b.ToTable("BidLists");
+                });
+
             modelBuilder.Entity("Dot.Net.WebApi.Models.Entities.CurvePoint", b =>
                 {
                     b.Property<int>("Id")
@@ -48,6 +140,34 @@ namespace P7CreateRestApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("CurvePoints");
+                });
+
+            modelBuilder.Entity("Dot.Net.WebApi.Models.Entities.Rating", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("FitchRating")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MoodysRating")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("OrderNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SandPRating")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Ratings");
                 });
 
             modelBuilder.Entity("Dot.Net.WebApi.Models.Entities.RuleName", b =>
@@ -82,6 +202,90 @@ namespace P7CreateRestApi.Migrations
                     b.ToTable("RuleNames");
                 });
 
+            modelBuilder.Entity("Dot.Net.WebApi.Models.Entities.Trade", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<int?>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Benchmark")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Book")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("BuyPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("BuyQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTimeOffset?>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreationName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DealName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DealType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("RevisionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("RevisionName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("SellPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("SellQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Side")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SourceListId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("TradeDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("TradeSecurity")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TradeStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("TraderId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId");
+
+                    b.HasIndex("TraderId");
+
+                    b.ToTable("Trades");
+                });
+
             modelBuilder.Entity("Dot.Net.WebApi.Models.Entities.User", b =>
                 {
                     b.Property<int>("Id")
@@ -90,6 +294,18 @@ namespace P7CreateRestApi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
+                    b.Property<string>("Fullname")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -97,6 +313,38 @@ namespace P7CreateRestApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Dot.Net.WebApi.Models.Entities.BidList", b =>
+                {
+                    b.HasOne("Dot.Net.WebApi.Models.Entities.User", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId");
+
+                    b.HasOne("Dot.Net.WebApi.Models.Entities.User", "Trader")
+                        .WithMany()
+                        .HasForeignKey("TraderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+
+                    b.Navigation("Trader");
+                });
+
+            modelBuilder.Entity("Dot.Net.WebApi.Models.Entities.Trade", b =>
+                {
+                    b.HasOne("Dot.Net.WebApi.Models.Entities.User", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId");
+
+                    b.HasOne("Dot.Net.WebApi.Models.Entities.User", "Trader")
+                        .WithMany()
+                        .HasForeignKey("TraderId");
+
+                    b.Navigation("Account");
+
+                    b.Navigation("Trader");
                 });
 #pragma warning restore 612, 618
         }
