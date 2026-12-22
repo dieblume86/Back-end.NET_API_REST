@@ -1,9 +1,11 @@
 using Dot.Net.WebApi.Data;
+using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.Profiles;
 using Dot.Net.WebApi.Models.Services;
 using Dot.Net.WebApi.Models.Services.Interfaces;
 using Dot.Net.WebApi.Repositories;
 using Dot.Net.WebApi.Repositories.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +21,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<LocalDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddIdentity<User, IdentityRole>().AddEntityFrameworkStores<LocalDbContext>();
 
 builder.Services.AddTransient<IBidListRepository, BidListRepository>();
 builder.Services.AddTransient<IBidListService, BidListService>();
