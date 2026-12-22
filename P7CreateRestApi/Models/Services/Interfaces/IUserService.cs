@@ -3,7 +3,20 @@ using Dot.Net.WebApi.Models.ViewModels;
 
 namespace Dot.Net.WebApi.Models.Services.Interfaces
 {
-    public interface IUserService : IGenericService<User, UserViewModel>
+    //public interface IUserService : IGenericService<User, UserViewModel>
+    //{
+    //}
+
+    public interface IUserService
     {
+        Task<string> AddAsync(UserViewModel viewModel);
+
+       // Task<UserViewModel> GetViewModelAsync(string id);
+
+        Task<List<UserViewModel>> GetAllViewModelsAsync();
+
+        //Task UpdateAsync(UserViewModel viewModel);
+
+        Task DeleteAsync(string id);
     }
 }

@@ -19,13 +19,13 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpGet("List")]
-        public virtual async Task<IActionResult> HomeViewModel()
+        public virtual async Task<IActionResult> Home()
         {
             return Ok(await GetViewModelListAsync());
         }
 
         [HttpPost()]
-        public virtual async Task<IActionResult> Create([FromBody] TViewModel viewModel)
+        public virtual async Task<IActionResult> Add([FromBody] TViewModel viewModel)
         {
             if (!ModelState.IsValid)
             {
@@ -43,7 +43,7 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpGet("{id}")]
-        public virtual async Task<IActionResult> Read(int id)
+        public virtual async Task<IActionResult> Get(int id)
         {
             var viewModel = await _service.GetViewModelAsync(id);
 
