@@ -1,4 +1,5 @@
 ﻿using Dot.Net.WebApi.Models.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
@@ -34,11 +35,6 @@ namespace Dot.Net.WebApi.Controllers
 
             var id = await _service.AddAsync(viewModel);
 
-            //return CreatedAtAction(
-            //    nameof(Read),
-            //    new { id },
-            //    viewModel);
-
             return Ok(await GetViewModelListAsync());
         }
 
@@ -51,6 +47,7 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpPut()]
+        [Authorize(Roles = "Admin")]
         public virtual async Task<IActionResult> Update([FromBody] TViewModel viewModel)
         {
             if (!ModelState.IsValid)

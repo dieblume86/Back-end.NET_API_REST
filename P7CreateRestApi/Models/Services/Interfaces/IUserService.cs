@@ -9,13 +9,13 @@ namespace Dot.Net.WebApi.Models.Services.Interfaces
 
     public interface IUserService
     {
-        Task<string> AddAsync(UserViewModel viewModel);
+        Task<string> AddAsync(string password, UserViewModel viewModel);
 
-       // Task<UserViewModel> GetViewModelAsync(string id);
+        Task<UserViewModel> GetViewModelAsync(string id);
 
         Task<List<UserViewModel>> GetAllViewModelsAsync();
 
-        //Task UpdateAsync(UserViewModel viewModel);
+        Task UpdateAsync(UserViewModel viewModel);
 
         Task DeleteAsync(string id);
     }

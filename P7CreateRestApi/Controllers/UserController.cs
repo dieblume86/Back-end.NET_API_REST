@@ -40,16 +40,49 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpPost()]
-        public virtual async Task<IActionResult> Add([FromBody] UserViewModel viewModel)
+        public virtual async Task<IActionResult> Add(string password, [FromBody] UserViewModel viewModel)
         {
             if (!ModelState.IsValid)
             {
                 return ValidationProblem(ModelState);
             }
 
-            var id = await _service.AddAsync(viewModel);
+            var id = await _service.AddAsync(password, viewModel);
 
             return Ok(await GetViewModelListAsync());
+        }
+
+
+        [HttpGet("{id}")]
+        public virtual async Task<IActionResult> Get(string id)
+        {
+            var viewModel = await _service.GetViewModelAsync(id);
+
+            return Ok(viewModel);
+        }
+
+        [HttpPut()]
+        public virtual async Task<IActionResult> Update([FromBody] UserViewModel viewModel)
+        {
+            if (!ModelState.IsValid)
+            {
+                return ValidationProblem(ModelState);
+            }
+
+            try
+            {
+                await _service.UpdateAsync(viewModel);
+
+                return Ok(await GetViewModelListAsync());
+            }
+            catch (KeyNotFoundException exception)
+            {
+                return NotFound(exception.Message);
+            }
+            catch (InvalidOperationException exception)
+            {
+                return BadRequest(exception.Message);
+            }
         }
 
         [HttpDelete("{id}")]
@@ -61,7 +94,7 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpPost("{id}/change-password")]
-        public async Task<IActionResult> ChangePassword(string id, [FromBody] ChangePasswordRequest request)
+        public async Task<IActionResult> ChangePassword(string id, string currentPassword, string newPassword)
         {
             var user = await _userManager.FindByIdAsync(id);
 
@@ -72,8 +105,8 @@ namespace Dot.Net.WebApi.Controllers
 
             var result = await _userManager.ChangePasswordAsync(
                 user,
-                request.CurrentPassword,
-                request.NewPassword);
+                currentPassword,
+                newPassword);
 
             if (!result.Succeeded)
             {
@@ -83,8 +116,54 @@ namespace Dot.Net.WebApi.Controllers
             return Ok("Mot de passe modifié.");
         }
 
+        [HttpPost("{id}/generate-reset-token")]
+        public async Task<IActionResult> GenerateResetToken(string id)
+        {
+            var user = await _userManager.FindByIdAsync(id);
+
+            if (user is null)
+            {
+                return NotFound("Utilisateur introuvable.");
+            }
+
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+
+            return Ok(new
+            {
+                token
+            });
+        }
+
         [HttpPost("{id}/reset-password")]
-        public async Task<IActionResult> ResetPassword(string id, [FromBody] ResetPasswordRequest request)
+        public async Task<IActionResult> ResetPassword(string id, string token, string newPassword)
+        {
+            if (!ModelState.IsValid)
+            {
+                return ValidationProblem(ModelState);
+            }
+
+            var user = await _userManager.FindByIdAsync(id);
+
+            if (user is null)
+            {
+                return NotFound("Utilisateur introuvable.");
+            }
+
+            var result = await _userManager.ResetPasswordAsync(
+                user,
+                token,
+                newPassword);
+
+            if (!result.Succeeded)
+            {
+                return BadRequest(result.Errors);
+            }
+
+            return Ok("Mot de passe réinitialisé.");
+        }
+
+        [HttpPost("{id}/reset-password2")]
+        public async Task<IActionResult> ResetPassword2(string id, string newPassword)
         {
             var user = await _userManager.FindByIdAsync(id);
 
@@ -98,7 +177,7 @@ namespace Dot.Net.WebApi.Controllers
             var result = await _userManager.ResetPasswordAsync(
                 user,
                 token,
-                request.NewPassword);
+                newPassword);
 
             if (!result.Succeeded)
             {
@@ -109,17 +188,17 @@ namespace Dot.Net.WebApi.Controllers
         }
 
 
-        public sealed class ChangePasswordRequest
-        {
-            public string CurrentPassword { get; set; } = string.Empty;
+        //public sealed class ChangePasswordRequest
+        //{
+        //    public string CurrentPassword { get; set; } = string.Empty;
 
-            public string NewPassword { get; set; } = string.Empty;
-        }
+        //    public string NewPassword { get; set; } = string.Empty;
+        //}
 
-        public sealed class ResetPasswordRequest
-        {
-            public string NewPassword { get; set; } = string.Empty;
-        }
+        //public sealed class ResetPasswordRequest
+        //{
+        //    public string NewPassword { get; set; } = string.Empty;
+        //}
 
 
         private async Task<List<UserViewModel>> GetViewModelListAsync()
