@@ -18,7 +18,6 @@ namespace Dot.Net.WebApi.Models.Services.Interfaces
 
         Task UpdateAsync(UserViewModel viewModel);
 
-        Task DeleteAsync(string id);
-        Task DeleteAsync(string id, ClaimsPrincipal user);
+        Task DeleteAsync(string id, ClaimsPrincipal currentUser);
     }
 }

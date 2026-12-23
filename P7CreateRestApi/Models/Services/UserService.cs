@@ -91,7 +91,7 @@ namespace Dot.Net.WebApi.Models.Services
             return viewModels;
         }
 
-        public virtual async Task UpdateAsync(UserViewModel viewModel)
+        public async Task UpdateAsync(UserViewModel viewModel)
         {
             var user = await _userManager.FindByIdAsync(viewModel.Id);
 
@@ -174,14 +174,40 @@ namespace Dot.Net.WebApi.Models.Services
             //}
         }
 
-        public async Task DeleteAsync(string id)
+        public async Task DeleteAsync(string id, ClaimsPrincipal currentUser)
         {
-            await _userManager.DeleteAsync(await _userManager.FindByIdAsync(id));
-        }
+            var userToDelete = await _userManager.FindByIdAsync(id);
 
-        public async Task DeleteAsync(string id, ClaimsPrincipal user)
-        {
-            await _userManager.DeleteAsync(await _userManager.FindByIdAsync(id));
+            if (userToDelete is null)
+            {
+                throw new KeyNotFoundException(
+                    $"L'utilisateur '{id}' est introuvable.");
+            }
+
+            var currentUserId = _userManager.GetUserId(currentUser);
+            var isAdmin = currentUser.IsInRole("Admin");
+            var isCurrentUser = string.Equals(
+                currentUserId,
+                id,
+                StringComparison.Ordinal);
+
+            if (!isAdmin && !isCurrentUser)
+            {
+                throw new UnauthorizedAccessException(
+                    "Vous ne pouvez supprimer que votre propre compte.");
+            }
+
+            var deleteResult = await _userManager.DeleteAsync(userToDelete);
+
+            if (!deleteResult.Succeeded)
+            {
+                var errors = string.Join(
+                    "; ",
+                    deleteResult.Errors.Select(error => error.Description));
+
+                throw new InvalidOperationException(
+                    $"La suppression a échoué : {errors}");
+            }
         }
 
         public async Task<bool> ValidateUser(string email, string password)

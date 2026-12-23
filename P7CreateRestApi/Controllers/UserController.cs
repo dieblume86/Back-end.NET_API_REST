@@ -84,33 +84,24 @@ namespace Dot.Net.WebApi.Controllers
         [Authorize]
         public async Task<IActionResult> Delete(string id)
         {
-            var userToDelete = await _userManager.FindByIdAsync(id);
-
-            if (userToDelete is null)
+            try
             {
-                return NotFound("Utilisateur introuvable.");
+                await _service.DeleteAsync(id, User);
+
+                return NoContent();
             }
-
-            var currentUserId = _userManager.GetUserId(User);
-            var isAdmin = User.IsInRole("Admin");
-            var isCurrentUser = string.Equals(
-                currentUserId,
-                id,
-                StringComparison.Ordinal);
-
-            if (!isAdmin && !isCurrentUser)
+            catch (KeyNotFoundException exception)
+            {
+                return NotFound(exception.Message);
+            }
+            catch (UnauthorizedAccessException exception)
             {
                 return Forbid();
             }
-
-            var result = await _userManager.DeleteAsync(userToDelete);
-
-            if (!result.Succeeded)
+            catch (InvalidOperationException exception)
             {
-                return BadRequest(result.Errors);
+                return BadRequest(exception.Message);
             }
-
-            return NoContent();
         }
 
 
