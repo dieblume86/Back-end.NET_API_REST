@@ -1,5 +1,6 @@
 ﻿using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.ViewModels;
+using System.Security.Claims;
 
 namespace Dot.Net.WebApi.Models.Services.Interfaces
 {
@@ -18,5 +19,6 @@ namespace Dot.Net.WebApi.Models.Services.Interfaces
         Task UpdateAsync(UserViewModel viewModel);
 
         Task DeleteAsync(string id);
+        Task DeleteAsync(string id, ClaimsPrincipal user);
     }
 }

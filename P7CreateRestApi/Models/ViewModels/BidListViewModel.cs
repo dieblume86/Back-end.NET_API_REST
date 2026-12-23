@@ -1,5 +1,6 @@
 ﻿using Dot.Net.WebApi.Models.Entities;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System.ComponentModel.DataAnnotations;
 
 namespace Dot.Net.WebApi.Models.ViewModels
 {
@@ -7,6 +8,7 @@ namespace Dot.Net.WebApi.Models.ViewModels
     {
         public int Id { get; set; }
 
+        [Required(ErrorMessage = "Le compte est obligatoire.")]
         public int? AccountId { get; set; }
         public string BidType { get; set; }
         public decimal? BidQuantity { get; set; }

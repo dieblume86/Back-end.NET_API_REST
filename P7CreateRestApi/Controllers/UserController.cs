@@ -1,25 +1,12 @@
 using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.Services.Interfaces;
 using Dot.Net.WebApi.Models.ViewModels;
-using Dot.Net.WebApi.Repositories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
 {
-    //[ApiController]
-    //[Route("[controller]")]
-    //public class UserController : GenericEntityController<User, UserViewModel, IUserService>
-    //{
-    //    private readonly UserManager<User> _userManager;
-
-    //    public UserController(UserManager<User> userManager, IUserService userService) : base(userService)
-    //    {
-    //        _userManager = userManager;
-    //    }
-    //}
-
     [ApiController]
     [Route("[controller]")]
     public class UserController : ControllerBase
@@ -85,13 +72,47 @@ namespace Dot.Net.WebApi.Controllers
             }
         }
 
-        [HttpDelete("{id}")]
-        public virtual async Task<IActionResult> Delete(string id)
-        {
-            await _service.DeleteAsync(id);
+        //[HttpDelete("{id}")]
+        //public virtual async Task<IActionResult> Delete(string id)
+        //{
+        //    await _service.DeleteAsync(id);
 
-            return Ok(await GetViewModelListAsync());
+        //    return Ok(await GetViewModelListAsync());
+        //}
+
+        [HttpDelete("{id}")]
+        [Authorize]
+        public async Task<IActionResult> Delete(string id)
+        {
+            var userToDelete = await _userManager.FindByIdAsync(id);
+
+            if (userToDelete is null)
+            {
+                return NotFound("Utilisateur introuvable.");
+            }
+
+            var currentUserId = _userManager.GetUserId(User);
+            var isAdmin = User.IsInRole("Admin");
+            var isCurrentUser = string.Equals(
+                currentUserId,
+                id,
+                StringComparison.Ordinal);
+
+            if (!isAdmin && !isCurrentUser)
+            {
+                return Forbid();
+            }
+
+            var result = await _userManager.DeleteAsync(userToDelete);
+
+            if (!result.Succeeded)
+            {
+                return BadRequest(result.Errors);
+            }
+
+            return NoContent();
         }
+
 
         [HttpPost("{id}/change-password")]
         public async Task<IActionResult> ChangePassword(string id, string currentPassword, string newPassword)

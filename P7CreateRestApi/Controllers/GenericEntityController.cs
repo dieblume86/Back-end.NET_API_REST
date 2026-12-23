@@ -47,7 +47,6 @@ namespace Dot.Net.WebApi.Controllers
         }
 
         [HttpPut()]
-        [Authorize(Roles = "Admin")]
         public virtual async Task<IActionResult> Update([FromBody] TViewModel viewModel)
         {
             if (!ModelState.IsValid)

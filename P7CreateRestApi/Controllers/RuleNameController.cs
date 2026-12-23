@@ -1,6 +1,7 @@
 using Dot.Net.WebApi.Models.Entities;
 using Dot.Net.WebApi.Models.Services.Interfaces;
 using Dot.Net.WebApi.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Dot.Net.WebApi.Controllers
@@ -11,6 +12,13 @@ namespace Dot.Net.WebApi.Controllers
     {
         public RuleNameController(IRuleNameService ruleNameService) : base(ruleNameService)
         {
+        }
+
+        [HttpPut()]
+        [Authorize(Roles = "Admin, User")]
+        public override Task<IActionResult> Update([FromBody] RuleNameViewModel viewModel)
+        {
+            return base.Update(viewModel);
         }
 
         //[HttpGet]
